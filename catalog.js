@@ -67,8 +67,19 @@ document.querySelectorAll(".solution-card").forEach((card) => {
   card.append(detailsButton);
 });
 
-serviceOrderForm?.addEventListener("submit", () => {
-  serviceOrderForm.querySelector(".service-order-status").textContent = "Porosia po dërgohet.";
+serviceOrderForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(serviceOrderForm);
+  const serviceName = formData.get("service");
+  const description = formData.get("description");
+  const name = formData.get("name");
+  const email = formData.get("email");
+  const phone = formData.get("phone") || "Nuk është dhënë";
+  const message = formData.get("message");
+  const subject = `Porosi shërbimi: ${serviceName}`;
+  const body = `Përshëndetje KitFlow,\n\nDua të porosis këtë shërbim:\n${serviceName}\n\nPërshkrimi:\n${description}\n\nEmri: ${name}\nEmail: ${email}\nTelefoni: ${phone}\nDetaje: ${message}\n`;
+  serviceOrderForm.querySelector(".service-order-status").textContent = "Email-i po hapet...";
+  window.location.href = `mailto:kitflow1@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
 
 function closeServiceDetails() {
